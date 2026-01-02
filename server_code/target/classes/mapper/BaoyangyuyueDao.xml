@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.cl.dao.BaoyangyuyueDao">
+
+	<!-- 可根据自己的需求，是否要使用 -->
+    <resultMap type="com.cl.entity.BaoyangyuyueEntity" id="baoyangyuyueMap">
+        <result property="shangjiazhanghao" column="shangjiazhanghao"/>
+        <result property="dianpumingcheng" column="dianpumingcheng"/>
+        <result property="diqu" column="diqu"/>
+        <result property="xiangmumingcheng" column="xiangmumingcheng"/>
+        <result property="yuyueshijian" column="yuyueshijian"/>
+        <result property="qichepinpai" column="qichepinpai"/>
+        <result property="chepaihaoma" column="chepaihaoma"/>
+        <result property="huandangfangshi" column="huandangfangshi"/>
+        <result property="qichetupian" column="qichetupian"/>
+        <result property="yonghuzhanghao" column="yonghuzhanghao"/>
+        <result property="yonghuming" column="yonghuming"/>
+        <result property="shoujihaoma" column="shoujihaoma"/>
+        <result property="shhf" column="shhf"/>
+        <result property="crossuserid" column="crossuserid"/>
+        <result property="crossrefid" column="crossrefid"/>
+    </resultMap>
+
+    <select id="selectListView"
+		resultType="com.cl.entity.view.BaoyangyuyueView" >
+
+		SELECT  baoyangyuyue.* FROM baoyangyuyue  baoyangyuyue 	        
+        <where> 1=1 ${ew.sqlSegment}</where>
+	</select>
+	
+	<select id="selectView"
+		resultType="com.cl.entity.view.BaoyangyuyueView" >
+		SELECT * FROM baoyangyuyue  baoyangyuyue <where> 1=1 ${ew.sqlSegment}</where>
+	</select>
+	
+
+</mapper>
